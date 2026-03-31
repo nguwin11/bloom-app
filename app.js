@@ -314,12 +314,12 @@ function macroRing(label, current, goal, color) {
   return `
     <div class="macro-ring">
       <svg viewBox="0 0 100 100" width="84" height="84">
-        <circle cx="50" cy="50" r="${R}" fill="none" stroke="#E5E7EB" stroke-width="8"/>
+        <circle cx="50" cy="50" r="${R}" fill="none" stroke="#EAE4DC" stroke-width="8"/>
         <circle cx="50" cy="50" r="${R}" fill="none" stroke="${col}" stroke-width="8"
           stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${offset}"
           transform="rotate(-90 50 50)"/>
-        <text x="50" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#111827">${current}g</text>
-        <text x="50" y="60" text-anchor="middle" font-size="10" fill="#6B7280">${Math.round(pct*100)}%</text>
+        <text x="50" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#2C2420">${current}g</text>
+        <text x="50" y="60" text-anchor="middle" font-size="10" fill="#9C8F88">${Math.round(pct*100)}%</text>
       </svg>
       <div class="macro-label">${label}</div>
       <div class="macro-goal">Goal: ${goal}g</div>
@@ -477,14 +477,14 @@ function renderToday() {
   const todayPeriod = state.logs[ds]?.period;
 
   // ── Top-right sleep / cycle action buttons
-  const sleepLabel = todaySleep ? `${todaySleep.hours}h` : 'Sleep';
+  const sleepLabel = todaySleep ? `${todaySleep.hours}h Sleep` : '+ Sleep';
   const sleepActionBtn = `
     <button class="header-action-btn sleep-action ${todaySleep?'logged':''}" onclick="openLogSleep('${ds}')">
-      <span class="hab-icon">😴</span>${sleepLabel}
+      ${sleepLabel}
     </button>`;
   const cycleActionBtn = p.trackCycle ? `
     <button class="header-action-btn period-action ${todayPeriod?'logged':''}" onclick="openLogPeriod('${ds}')">
-      <span class="hab-icon">🌸</span>Cycle
+      ${todayPeriod ? 'Cycle' : '+ Cycle'}
     </button>` : '';
 
   // ── Cycle phase banner
@@ -534,10 +534,10 @@ function renderToday() {
       <div class="meal-section">
         <div class="meal-section-header">
           <div class="meal-section-title">
-            <span class="meal-section-icon">${mt.icon}</span>${mt.label}
+            ${mt.label}
             ${sectionCals > 0 ? `<span class="meal-section-cals">${sectionCals} kcal</span>` : ''}
           </div>
-          <button class="btn-add" onclick="openLogMeal('${ds}','${mt.key}')">+ Add</button>
+          <button class="btn-add" onclick="openLogMeal('${ds}','${mt.key}')">Add</button>
         </div>
         ${itemsHtml}
       </div>`;
@@ -564,7 +564,7 @@ function renderToday() {
   document.getElementById('page-today').innerHTML = `
     <div class="today-header">
       <div>
-        <div class="greeting">${greeting()}${p.name ? ', '+esc(p.name) : ''}! 🌿</div>
+        <div class="greeting">${greeting()}${p.name ? ', '+esc(p.name) : ''}.</div>
         <div class="today-date">${formatLong(ds)}${s>0 ? ` · 🔥 ${s} day${s!==1?'s':''}` : ''}</div>
       </div>
       <div class="today-header-actions">
@@ -596,12 +596,17 @@ function renderToday() {
     </div>
 
     <div class="macros-grid">
-      ${macroRing('Protein', tot.protein, p.proteinGoal, '#3B82F6')}
-      ${macroRing('Carbs',   tot.carbs,   p.carbGoal,    '#F59E0B')}
-      ${macroRing('Fat',     tot.fat,     p.fatGoal,     '#EF4444')}
+      ${macroRing('Protein', tot.protein, p.proteinGoal, '#7B8FA1')}
+      ${macroRing('Carbs',   tot.carbs,   p.carbGoal,    '#C4956A')}
+      ${macroRing('Fat',     tot.fat,     p.fatGoal,     '#B87D8A')}
     </div>
 
-    ${mealSectionsHtml}
+    <div class="meal-log-container">
+      <div class="meal-log-header"><h2>Meal Log</h2></div>
+      <div class="meal-log-card">
+        ${mealSectionsHtml}
+      </div>
+    </div>
     ${buildTodayChecklist(ds)}
     ${sleepCard}`;
 }
@@ -909,7 +914,7 @@ function buildWeeklyInsights() {
   const wk     = weeklyData(past7);
   const wkPrev = weeklyData(prev7);
   const goal   = state.profile.calorieGoal;
-  const scoreColor = wk?.score >= 80 ? '#10B981' : wk?.score >= 60 ? '#F59E0B' : '#EF4444';
+  const scoreColor = wk?.score >= 80 ? '#8C7B6B' : wk?.score >= 60 ? '#C4956A' : '#C47A7A';
 
   // Day-by-day bar chart
   const maxCals = Math.max(goal * 1.3, ...past7.map(d => dayTotals(d).calories || 0));
@@ -973,7 +978,7 @@ function buildWeeklyInsights() {
           <div class="stat-pill-label">Last Week Avg</div>
         </div>
         <div class="stat-pill">
-          <div class="stat-pill-val" style="color:${diff>100?'#EF4444':diff<-100?'#10B981':'#F59E0B'}">${diff>0?'+':''}${diff}</div>
+          <div class="stat-pill-val" style="color:${diff>100?'#C47A7A':diff<-100?'#8C7B6B':'#C4956A'}">${diff>0?'+':''}${diff}</div>
           <div class="stat-pill-label">vs Last Week</div>
         </div>
         <div class="stat-pill">
@@ -1025,7 +1030,7 @@ function buildWeeklyInsights() {
       <div class="week-stats-grid">
         <div class="week-stat"><div class="week-stat-value">${wk.avg}</div><div class="week-stat-label">Avg Daily kcal</div></div>
         <div class="week-stat"><div class="week-stat-value ${wk.net>0?'neg':'pos'}">${wk.net>0?'+':''}${wk.net}</div><div class="week-stat-label">Weekly Balance</div></div>
-        <div class="week-stat"><div class="week-stat-value" style="color:${wk.fatGrams>0?'#EF4444':'#10B981'}">${wk.fatGrams>0?'+':''}${wk.fatGrams}g</div><div class="week-stat-label">Est. Fat ${wk.fatGrams>0?'Gained':'Lost'}</div></div>
+        <div class="week-stat"><div class="week-stat-value" style="color:${wk.fatGrams>0?'#C47A7A':'#8C7B6B'}">${wk.fatGrams>0?'+':''}${wk.fatGrams}g</div><div class="week-stat-label">Est. Fat ${wk.fatGrams>0?'Gained':'Lost'}</div></div>
         <div class="week-stat"><div class="week-stat-value" style="color:${scoreColor}">${wk.score !== null ? wk.score+'/100' : '—'}</div><div class="week-stat-label">Consistency</div></div>
       </div>
       ${wk.score !== null && wk.score < 60 ? `<div class="inconsistency-box"><strong>⚠️ What inconsistency does to your body:</strong> Swinging between undereating and overeating spikes cortisol and makes fat loss harder. Steady beats dramatic every time.</div>` : ''}
@@ -1051,7 +1056,7 @@ function buildMonthlyInsights() {
   }
 
   const goal      = state.profile.calorieGoal;
-  const scoreColor = mData.consistency >= 80 ? '#10B981' : mData.consistency >= 60 ? '#F59E0B' : '#EF4444';
+  const scoreColor = mData.consistency >= 80 ? '#8C7B6B' : mData.consistency >= 60 ? '#C4956A' : '#C47A7A';
   const netSign   = mData.netBalance > 0 ? '+' : '';
   const fatGrams  = Math.round(Math.abs(mData.netBalance) / 7700 * 1000);
 

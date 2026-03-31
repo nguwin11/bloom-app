@@ -1,22 +1,22 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 :root {
-  --primary:       #10B981;
-  --primary-dark:  #059669;
-  --primary-light: #D1FAE5;
-  --sleep:         #6366F1;
-  --sleep-light:   #EEF2FF;
-  --period:        #EC4899;
-  --period-light:  #FCE7F3;
-  --danger:        #EF4444;
-  --warning:       #F59E0B;
-  --info:          #3B82F6;
-  --bg:            #F7FDF9;
+  --primary:       #8C7B6B;
+  --primary-dark:  #6B5A4A;
+  --primary-light: #F0EBE4;
+  --sleep:         #7B8FA1;
+  --sleep-light:   #EEF1F5;
+  --period:        #B87D8A;
+  --period-light:  #F5ECF0;
+  --danger:        #C47A7A;
+  --warning:       #C4956A;
+  --info:          #7B8FA1;
+  --bg:            #F8F6F3;
   --card:          #FFFFFF;
-  --text:          #111827;
-  --muted:         #6B7280;
-  --border:        #E5E7EB;
-  --shadow:        0 1px 4px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --text:          #2C2420;
+  --muted:         #9C8F88;
+  --border:        #EAE4DC;
+  --shadow:        0 1px 4px rgba(44,36,32,0.06), 0 1px 2px rgba(44,36,32,0.03);
   --radius:        14px;
   --radius-sm:     10px;
   --nav-h:         64px;
@@ -24,7 +24,8 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
+  background: linear-gradient(170deg, #FAF5EF 0%, #F4EBE2 35%, #ECDDD4 65%, #E4D4C8 100%);
+  background-attachment: fixed;
   color: var(--text);
   height: 100vh;
   overflow: hidden;
@@ -41,7 +42,7 @@ body {
 ══════════════════════════════════════════ */
 #setup-screen {
   position: fixed; inset: 0; z-index: 200; overflow-y: auto;
-  background: linear-gradient(160deg, #10B981 0%, #059669 60%, #047857 100%);
+  background: linear-gradient(160deg, #D4C4B8 0%, #B8A090 40%, #9E8070 100%);
   display: flex; flex-direction: column; align-items: center;
   padding: 40px 20px 60px;
 }
@@ -148,7 +149,7 @@ body {
 }
 .btn-setup-back:hover { border-color: var(--primary); color: var(--primary); }
 .btn-setup-next {
-  flex: 1; padding: 13px; background: linear-gradient(135deg, #10B981, #059669);
+  flex: 1; padding: 13px; background: linear-gradient(135deg, #9E8070, #7A6050);
   color: #fff; border: none; border-radius: var(--radius-sm);
   font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit;
   transition: opacity 0.2s, transform 0.1s;
@@ -194,18 +195,32 @@ nav.bottom-nav {
 }
 .nav-item {
   flex: 1; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 3px; cursor: pointer; color: var(--muted);
+  justify-content: center; gap: 4px; cursor: pointer; color: var(--muted);
   border: none; background: none; padding: 8px 4px; font-family: inherit;
   transition: color 0.2s;
 }
-.nav-item .nav-icon { font-size: 22px; line-height: 1; }
-.nav-item .nav-label { font-size: 11px; font-weight: 600; }
+.nav-item .nav-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.nav-item .nav-label { font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
 .nav-item.active { color: var(--primary); }
+.nav-item.active .nav-label { font-weight: 700; }
 
 /* ── CARDS ── */
 .card {
   background: var(--card); border-radius: var(--radius);
   padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px;
+}
+
+/* ── MEAL LOG SECTION ── */
+.meal-log-container { margin-bottom: 12px; }
+.meal-log-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.meal-log-header h2 { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; }
+.meal-log-card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 4px 16px 8px; box-shadow: var(--shadow);
+  border-top: 3px solid var(--primary);
 }
 
 /* ── PAGE HEADERS ── */
@@ -232,21 +247,20 @@ nav.bottom-nav {
   border-radius: var(--radius); padding: 13px 15px; margin-bottom: 12px;
   display: flex; align-items: center; gap: 12px;
 }
-.phase-banner.menstrual { background: linear-gradient(120deg, #FEE2E2, #FECACA); }
-.phase-banner.follicular { background: linear-gradient(120deg, #D1FAE5, #A7F3D0); }
-.phase-banner.ovulation  { background: linear-gradient(120deg, #FEF3C7, #FDE68A); }
-.phase-banner.luteal     { background: linear-gradient(120deg, #EDE9FE, #DDD6FE); }
-.phase-banner-emoji { font-size: 28px; flex-shrink: 0; }
-.phase-banner-title { font-size: 14px; font-weight: 800; }
+.phase-banner.menstrual  { background: linear-gradient(120deg, #F5EEEC, #EDD8D4); }
+.phase-banner.follicular { background: linear-gradient(120deg, #EDF2ED, #D4E4D4); }
+.phase-banner.ovulation  { background: linear-gradient(120deg, #F5F0EA, #EBE1D4); }
+.phase-banner.luteal     { background: linear-gradient(120deg, #F2EEF4, #E2D8E8); }
+.phase-banner-title { font-size: 14px; font-weight: 700; }
 .phase-banner-msg   { font-size: 12px; line-height: 1.5; margin-top: 2px; opacity: 0.85; }
-.phase-banner.menstrual .phase-banner-title { color: #9F1239; }
-.phase-banner.menstrual .phase-banner-msg   { color: #BE123C; }
-.phase-banner.follicular .phase-banner-title { color: #065F46; }
-.phase-banner.follicular .phase-banner-msg   { color: #047857; }
-.phase-banner.ovulation .phase-banner-title  { color: #92400E; }
-.phase-banner.ovulation .phase-banner-msg    { color: #B45309; }
-.phase-banner.luteal .phase-banner-title     { color: #4C1D95; }
-.phase-banner.luteal .phase-banner-msg       { color: #5B21B6; }
+.phase-banner.menstrual .phase-banner-title  { color: #7A4040; }
+.phase-banner.menstrual .phase-banner-msg    { color: #8C5050; }
+.phase-banner.follicular .phase-banner-title { color: #3A5A3A; }
+.phase-banner.follicular .phase-banner-msg   { color: #4A6A4A; }
+.phase-banner.ovulation .phase-banner-title  { color: #6B5030; }
+.phase-banner.ovulation .phase-banner-msg    { color: #7A5E3A; }
+.phase-banner.luteal .phase-banner-title     { color: #5A4060; }
+.phase-banner.luteal .phase-banner-msg       { color: #6A5070; }
 
 /* Calorie card */
 .calorie-card { text-align: center; }
@@ -279,43 +293,41 @@ nav.bottom-nav {
 /* Top-right action buttons (sleep + cycle) */
 .today-header-actions { display: flex; gap: 7px; flex-shrink: 0; }
 .header-action-btn {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 7px 10px; border: 2px solid var(--border); border-radius: 12px;
+  display: flex; align-items: center;
+  padding: 7px 12px; border: 1.5px solid var(--border); border-radius: 20px;
   background: #fff; cursor: pointer; font-family: inherit;
-  font-size: 11px; font-weight: 700; color: var(--muted);
-  transition: all 0.18s; box-shadow: var(--shadow); min-width: 52px;
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  transition: all 0.18s; box-shadow: var(--shadow);
 }
-.header-action-btn .hab-icon { font-size: 20px; line-height: 1; }
 .header-action-btn:active { transform: scale(0.94); }
 .header-action-btn.sleep-action  { border-color: var(--sleep);  color: var(--sleep);  background: var(--sleep-light); }
 .header-action-btn.period-action { border-color: var(--period); color: var(--period); background: var(--period-light); }
-.header-action-btn.logged { opacity: 0.8; }
+.header-action-btn.logged { opacity: 0.75; }
 
 /* Meal type picker in modal */
 .meal-type-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .meal-type-btn {
-  display: flex; align-items: center; gap: 7px; padding: 11px 12px;
+  display: flex; align-items: center; justify-content: center; padding: 11px 12px;
   border: 2px solid var(--border); border-radius: var(--radius-sm);
   background: #fff; cursor: pointer; font-family: inherit;
   font-size: 14px; font-weight: 600; color: var(--muted); transition: all 0.18s;
 }
-.meal-type-btn span { font-size: 13px; }
 .meal-type-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
 
 /* Meal sections (Breakfast / Lunch / Dinner / Snacks) */
-.meal-section { margin-bottom: 14px; }
+.meal-section { margin-bottom: 4px; padding: 10px 0 6px; border-bottom: 1px solid var(--border); }
+.meal-section:last-child { border-bottom: none; margin-bottom: 0; }
 .meal-section-header {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 4px 0 8px;
+  padding: 0 0 8px;
 }
 .meal-section-title {
-  display: flex; align-items: center; gap: 7px;
-  font-size: 15px; font-weight: 700; color: var(--text);
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.5px;
 }
-.meal-section-icon { font-size: 18px; }
-.meal-section-cals { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+.meal-section-cals { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 2px; }
 .meal-section-empty {
-  font-size: 13px; color: var(--muted); padding: 10px 0 2px; font-style: italic;
+  font-size: 13px; color: var(--muted); padding: 6px 0 2px;
 }
 
 /* Daily insight (gated - shown only when diary has entries) */
@@ -353,10 +365,10 @@ nav.bottom-nav {
 .meal-calories { font-size: 17px; font-weight: 700; }
 .meal-cal-label { font-size: 11px; color: var(--muted); }
 
-.macro-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
-.macro-badge.protein { background: #EFF6FF; color: var(--info); }
-.macro-badge.carbs   { background: #FFFBEB; color: #D97706; }
-.macro-badge.fat     { background: #FEF2F2; color: var(--danger); }
+.macro-badge { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 10px; }
+.macro-badge.protein { background: #EEF1F5; color: #7B8FA1; }
+.macro-badge.carbs   { background: #F5EDE4; color: #A0703A; }
+.macro-badge.fat     { background: #F5EAEC; color: #9A5A68; }
 
 .btn-delete {
   background: none; border: none; color: var(--muted); font-size: 20px;
@@ -475,8 +487,8 @@ nav.bottom-nav {
 .week-stat-label { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
 .inconsistency-box {
-  background: #FFFBEB; border: 1px solid #FDE68A; border-radius: var(--radius-sm);
-  padding: 12px 14px; font-size: 13px; line-height: 1.6; color: #92400E; margin-top: 10px;
+  background: #FAF4EC; border: 1px solid #E8D8C4; border-radius: var(--radius-sm);
+  padding: 12px 14px; font-size: 13px; line-height: 1.6; color: #7A5A30; margin-top: 10px;
 }
 .days-logged-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
 
@@ -491,10 +503,10 @@ nav.bottom-nav {
 
 /* Phase detail card (insights page) */
 .phase-detail { border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; }
-.phase-detail.menstrual { background: #FFF1F2; border: 1px solid #FECDD3; }
-.phase-detail.follicular { background: #F0FDF4; border: 1px solid #BBF7D0; }
-.phase-detail.ovulation  { background: #FFFBEB; border: 1px solid #FDE68A; }
-.phase-detail.luteal     { background: #F5F3FF; border: 1px solid #DDD6FE; }
+.phase-detail.menstrual  { background: #F5EEEC; border: 1px solid #E0CECA; }
+.phase-detail.follicular { background: #EDF2ED; border: 1px solid #C8DCCA; }
+.phase-detail.ovulation  { background: #F5F0EA; border: 1px solid #E0D4C4; }
+.phase-detail.luteal     { background: #F2EEF4; border: 1px solid #D8CEE0; }
 .phase-detail-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
 .phase-tips { font-size: 13px; line-height: 1.7; color: var(--muted); }
 .phase-tips li { margin-left: 16px; }
@@ -533,9 +545,9 @@ nav.bottom-nav {
   font-weight: 700; font-family: inherit;
 }
 .macro-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.macro-dot.protein { background: var(--info); }
-.macro-dot.carbs   { background: var(--warning); }
-.macro-dot.fat     { background: var(--danger); }
+.macro-dot.protein { background: #7B8FA1; }
+.macro-dot.carbs   { background: #C4956A; }
+.macro-dot.fat     { background: #B87D8A; }
 
 .macro-check { margin: -6px 0 14px; font-size: 13px; min-height: 18px; }
 .check-ok   { color: var(--primary); font-weight: 600; }
@@ -622,12 +634,10 @@ nav.bottom-nav {
 .quality-picker { display: flex; gap: 8px; }
 .quality-btn {
   flex: 1; padding: 12px 4px; border: 2px solid var(--border); border-radius: var(--radius-sm);
-  background: #fff; font-size: 20px; cursor: pointer; font-family: inherit;
-  text-align: center; transition: all 0.18s; line-height: 1.3;
+  background: #fff; font-size: 13px; font-weight: 600; color: var(--muted);
+  cursor: pointer; font-family: inherit; text-align: center; transition: all 0.18s;
 }
-.quality-btn span { font-size: 12px; font-weight: 700; color: var(--muted); display: block; }
-.quality-btn.active { border-color: var(--sleep); background: var(--sleep-light); }
-.quality-btn.active span { color: var(--sleep); }
+.quality-btn.active { border-color: var(--sleep); background: var(--sleep-light); color: var(--sleep); }
 
 /* Period flow picker */
 .flow-picker { display: flex; gap: 7px; margin-bottom: 4px; }
@@ -701,7 +711,7 @@ nav.bottom-nav {
   height: 100%; border-radius: 3px;
   background: var(--primary); transition: width 0.4s ease;
 }
-.checklist-bar-fill.complete { background: #10B981; }
+.checklist-bar-fill.complete { background: var(--primary); }
 
 .checklist-all-done {
   text-align: center; font-size: 13px; font-weight: 700;
@@ -781,7 +791,7 @@ nav.bottom-nav {
 }
 .action-card.sleep  { border-left-color: var(--sleep);  background: var(--sleep-light); }
 .action-card.period { border-left-color: var(--period); background: var(--period-light); }
-.action-card.warning { border-left-color: var(--warning); background: #FFFBEB; }
+.action-card.warning { border-left-color: var(--warning); background: #FAF4EC; }
 .action-card-title { font-size: 13px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
 .action-list { padding-left: 18px; margin: 0; }
 .action-list li { font-size: 13px; line-height: 1.6; color: var(--text); margin-bottom: 3px; }

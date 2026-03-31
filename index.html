@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#10B981">
+  <meta name="theme-color" content="#8C7B6B">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Bloom">
@@ -32,19 +32,19 @@
 
     <nav class="bottom-nav">
       <button class="nav-item active" data-page="today" onclick="showPage('today')">
-        <span class="nav-icon">🏠</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M11.47 3.841a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.061l-1.5-1.5V19.5a1.5 1.5 0 01-1.5 1.5h-4.5a1.5 1.5 0 01-1.5-1.5v-4.5h-3v4.5a1.5 1.5 0 01-1.5 1.5H4.5A1.5 1.5 0 013 19.5v-9.53l-1.5 1.5a.75.75 0 01-1.06-1.06l8.69-8.69z"/></svg>
         <span class="nav-label">Today</span>
       </button>
       <button class="nav-item" data-page="insights" onclick="showPage('insights')">
-        <span class="nav-icon">✨</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zm-9.75 6.375c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zm-6.75 4.5c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 012 19.875v-6.75z"/></svg>
         <span class="nav-label">Insights</span>
       </button>
       <button class="nav-item" data-page="history" onclick="showPage('history')">
-        <span class="nav-icon">📅</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M6.75 2.25A.75.75 0 017.5 3v1.5h9V3A.75.75 0 0118 3v1.5h.75a3 3 0 013 3v11.25a3 3 0 01-3 3H5.25a3 3 0 01-3-3V7.5a3 3 0 013-3H6V3a.75.75 0 01.75-.75zm13.5 9a1.5 1.5 0 00-1.5-1.5H5.25a1.5 1.5 0 00-1.5 1.5v7.5a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5v-7.5z" clip-rule="evenodd"/></svg>
         <span class="nav-label">History</span>
       </button>
       <button class="nav-item" data-page="profile" onclick="showPage('profile')">
-        <span class="nav-icon">👤</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd"/></svg>
         <span class="nav-label">Profile</span>
       </button>
     </nav>
@@ -62,10 +62,10 @@
         <div class="modal-form-group">
           <label>Meal Type</label>
           <div class="meal-type-picker">
-            <button class="meal-type-btn active" data-type="breakfast" onclick="selectMealType('breakfast')">🌅<span>Breakfast</span></button>
-            <button class="meal-type-btn" data-type="lunch" onclick="selectMealType('lunch')">☀️<span>Lunch</span></button>
-            <button class="meal-type-btn" data-type="dinner" onclick="selectMealType('dinner')">🌙<span>Dinner</span></button>
-            <button class="meal-type-btn" data-type="snacks" onclick="selectMealType('snacks')">🍎<span>Snacks</span></button>
+            <button class="meal-type-btn active" data-type="breakfast" onclick="selectMealType('breakfast')">Breakfast</button>
+            <button class="meal-type-btn" data-type="lunch" onclick="selectMealType('lunch')">Lunch</button>
+            <button class="meal-type-btn" data-type="dinner" onclick="selectMealType('dinner')">Dinner</button>
+            <button class="meal-type-btn" data-type="snacks" onclick="selectMealType('snacks')">Snacks</button>
           </div>
         </div>
         <div class="modal-form-group">
@@ -107,10 +107,10 @@
         <div class="modal-form-group">
           <label>Sleep Quality</label>
           <div class="quality-picker">
-            <button class="quality-btn" data-quality="poor"   onclick="selectQuality('poor')">😫<span>Poor</span></button>
-            <button class="quality-btn" data-quality="okay"   onclick="selectQuality('okay')">😐<span>Okay</span></button>
-            <button class="quality-btn" data-quality="good"   onclick="selectQuality('good')">😊<span>Good</span></button>
-            <button class="quality-btn" data-quality="great"  onclick="selectQuality('great')">😄<span>Great</span></button>
+            <button class="quality-btn" data-quality="poor"   onclick="selectQuality('poor')">Poor</button>
+            <button class="quality-btn" data-quality="okay"   onclick="selectQuality('okay')">Okay</button>
+            <button class="quality-btn" data-quality="good"   onclick="selectQuality('good')">Good</button>
+            <button class="quality-btn" data-quality="great"  onclick="selectQuality('great')">Great</button>
           </div>
         </div>
         <div class="modal-actions">
@@ -127,7 +127,7 @@
   <div id="modal-period" class="modal-overlay" onclick="closeModalOnBackdrop(event,'modal-period')">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-handle"></div>
-      <div class="modal-title">Cycle Tracking 🌸</div>
+      <div class="modal-title">Cycle Tracking</div>
       <div id="period-modal-content"></div>
     </div>
   </div>
